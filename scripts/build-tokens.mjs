@@ -35,7 +35,7 @@ export const NEUTRALS = ['gray', 'mauve', 'slate', 'sage', 'olive', 'sand']
  * Solo se toma el hex sRGB: el bloque `@supports (color: color(display-p3 …))` se descarta
  * porque Figma Variables guarda RGBA sRGB.
  */
-export function readColorScales(colorsDir) {
+export function readColorScales(colorsDir, themesColorsDir) {
   const hexSteps = (css, family, label) => {
     const srgb = css.split('@supports')[0] // lo que va antes del bloque p3
     const steps = {}
@@ -43,6 +43,27 @@ export function readColorScales(colorsDir) {
     for (let n = 1; n <= 12; n++)
       if (!steps[n]) throw new Error(`Falta ${family}-${n} (${label}) en @radix-ui/colors: ¿cambió su formato?`)
     return steps
+  }
+  // Escalas alfa (--indigo-a1…a12) en el bloque sRGB. Radix escribe #RRGGBBAA, pero si el alfa es opaco
+  // (FF) omite esos dos dígitos y deja #RRGGBB (p. ej. --amber-a11): se normaliza siempre a 8 dígitos.
+  const alphaSteps = (css, family, label) => {
+    const srgb = css.split('@supports')[0]
+    const steps = {}
+    for (const m of srgb.matchAll(new RegExp(`--${family}-a(\\d+):\\s*(#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)\\s*;`, 'g')))
+      steps[m[1]] = (m[2].length === 7 ? m[2] + 'ff' : m[2]).toLowerCase()
+    for (let n = 1; n <= 12; n++)
+      if (!steps[n]) throw new Error(`Falta ${family}-a${n} (${label}) en @radix-ui/colors: ¿cambió su formato?`)
+    return steps
+  }
+  // --<family>-contrast vive en Radix Themes (no en @radix-ui/colors): un solo valor, igual en light y dark.
+  const contrastOf = (family) => {
+    const css = readFileSync(`${themesColorsDir}/${family}.css`, 'utf8')
+    const m = new RegExp(`--${family}-contrast:\\s*([^;]+);`).exec(css)
+    if (!m) throw new Error(`Falta --${family}-contrast en Radix Themes: ¿cambió su formato?`)
+    const v = m[1].trim().toLowerCase()
+    if (v === 'white') return '#ffffff'
+    if (/^#[0-9a-f]{6}$/.test(v)) return v
+    throw new Error(`--${family}-contrast tiene un valor que no sé leer: "${v}"`)
   }
   const families = readdirSync(colorsDir)
     .map((f) => /^([a-z]+)\.css$/.exec(f)?.[1])
@@ -54,6 +75,11 @@ export function readColorScales(colorsDir) {
     scales[f] = {
       light: hexSteps(readFileSync(`${colorsDir}/${f}.css`, 'utf8'), f, 'light'),
       dark: hexSteps(readFileSync(`${colorsDir}/${f}-dark.css`, 'utf8'), f, 'dark'),
+      alpha: {
+        light: alphaSteps(readFileSync(`${colorsDir}/${f}-alpha.css`, 'utf8'), f, 'alfa light'),
+        dark: alphaSteps(readFileSync(`${colorsDir}/${f}-dark-alpha.css`, 'utf8'), f, 'alfa dark'),
+      },
+      contrast: contrastOf(f),
     }
   }
   return scales
@@ -97,7 +123,7 @@ export function buildTokens({ ownCss, radixRadiusCss, colorScales = {}, roles = 
   }
 
   const color = {}
-  for (const [family, { light, dark }] of Object.entries(colorScales)) {
+  for (const [family, { light, dark, alpha, contrast }] of Object.entries(colorScales)) {
     color[family] = {}
     for (let n = 1; n <= 12; n++) {
       color[family][n] = {
@@ -108,6 +134,38 @@ export function buildTokens({ ownCss, radixRadiusCss, colorScales = {}, roles = 
             cssVar: `--${family}-${n}`,
             editable: false, // la paleta es de Radix; el código manda
             modes: { light: light[n], dark: dark[n] },
+            ...(NEUTRALS.includes(family) ? { neutral: true } : {}),
+          },
+        },
+      }
+    }
+    // Escala alfa: Radix la usa para fondos translúcidos (p. ej. el fondo de la variante soft = a3).
+    if (alpha) {
+      for (let n = 1; n <= 12; n++) {
+        color[family][`a${n}`] = {
+          $type: 'color',
+          $value: alpha.light[n],
+          $extensions: {
+            codeloop: {
+              cssVar: `--${family}-a${n}`,
+              editable: false,
+              modes: { light: alpha.light[n], dark: alpha.dark[n] },
+              ...(NEUTRALS.includes(family) ? { neutral: true } : {}),
+            },
+          },
+        }
+      }
+    }
+    // Color del texto sobre el paso 9 (variante solid). Radix lo define una sola vez: vale para light y dark.
+    if (contrast) {
+      color[family].contrast = {
+        $type: 'color',
+        $value: contrast,
+        $extensions: {
+          codeloop: {
+            cssVar: `--${family}-contrast`,
+            editable: false,
+            modes: { light: contrast, dark: contrast },
             ...(NEUTRALS.includes(family) ? { neutral: true } : {}),
           },
         },
@@ -152,6 +210,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     roles: JSON.parse(readFileSync('tokens/roles.json', 'utf8')),
     colorScales: readColorScales(
       createRequire(`${radixDir}package.json`).resolve('@radix-ui/colors/package.json').replace(/package\.json$/, ''),
+      `${radixDir}src/styles/tokens/colors`,
     ),
   })
   writeFileSync('tokens/tokens.json', JSON.stringify(tokens, null, 2) + '\n')
