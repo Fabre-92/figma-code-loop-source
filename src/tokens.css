@@ -1,0 +1,30 @@
+/*
+ * tokens.css — contrato de tokens del design system (Fase 0: semilla).
+ *
+ * Es el ÚNICO archivo que el sync Figma→código edita (siempre vía PR).
+ * Declaramos variables propias `--ds-*` y las conectamos a las variables
+ * internas de Radix Themes. Se importa DESPUÉS de '@radix-ui/themes/styles.css'.
+ *
+ * Por qué un puente y no sobrescribir --radius-1..6 directamente:
+ * en Radix esas variables son calc(Npx * --scaling * --radius-factor), es
+ * decir, se DERIVAN de unos pocos parámetros. Editar el parámetro mantiene
+ * coherente toda la escala y deja un diff de una línea.
+ */
+
+.radix-themes {
+  /* Radius: multiplicador global de la escala --radius-1..6 (0 = recto). */
+  --ds-radius-factor: 1;
+
+  /* Scaling: multiplicador global de espacio y tipografía (1 = 100%). */
+  --ds-scaling: 1;
+}
+
+/* Conexión con Radix. Mayor especificidad que `[data-radius='…']` de Radix
+   para que nuestro valor gane sin importar el orden de carga. */
+.radix-themes[data-radius] {
+  --radius-factor: var(--ds-radius-factor);
+}
+
+.radix-themes:where([data-scaling]) {
+  --scaling: var(--ds-scaling);
+}
