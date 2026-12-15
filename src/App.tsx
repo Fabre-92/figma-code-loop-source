@@ -1,9 +1,9 @@
 import { Flex, Heading, Table, Text } from '@radix-ui/themes'
-import { Badge, Button } from './components'
+import { Badge, Button, ROLES } from './components'
 
 // Referencia visual: la matriz completa de variantes de cada componente.
 // Es lo que Figma tendrá que reproducir en la Fase 2.
-const colors = ['indigo', 'crimson', 'green', 'gray'] as const
+const colors = ROLES
 const sizes = ['1', '2', '3'] as const
 const buttonVariants = ['solid', 'soft', 'surface', 'outline', 'ghost'] as const
 const badgeVariants = ['solid', 'soft', 'surface', 'outline'] as const

@@ -59,7 +59,10 @@ export function readColorScales(colorsDir) {
   return scales
 }
 
-export function buildTokens({ ownCss, radixRadiusCss, colorScales = {} }) {
+/** Mismo patrón que en el plugin: el rol pasa a ser un grupo de variables ("primary/9"). */
+export const ROLE_NAME_RE = /^[a-z][a-z0-9-]{0,29}$/
+
+export function buildTokens({ ownCss, radixRadiusCss, colorScales = {}, roles = {} }) {
   const own = readCustomProps(ownCss)
   const num = (name) => {
     const v = Number(own.get(name))
@@ -112,9 +115,24 @@ export function buildTokens({ ownCss, radixRadiusCss, colorScales = {} }) {
     }
   }
 
+  // Roles (tokens/roles.json): nombre propio -> familia. Se validan contra las escalas que existen.
+  const rolesOut = {}
+  for (const [name, family] of Object.entries(roles)) {
+    if (!ROLE_NAME_RE.test(name)) throw new Error(`Nombre de rol no válido en roles.json: "${name}"`)
+    if (Object.keys(color).length && !color[family])
+      throw new Error(`El rol "${name}" apunta a "${family}", que no es una familia de color de Radix`)
+    rolesOut[name] = {
+      $type: 'string',
+      $value: family,
+      $description: `Familia de color que pinta el rol "${name}".`,
+      $extensions: { codeloop: { file: 'tokens/roles.json', editable: true } },
+    }
+  }
+
   return {
     radius,
     ...(Object.keys(color).length ? { color } : {}),
+    ...(Object.keys(rolesOut).length ? { roles: rolesOut } : {}),
     scaling: {
       $type: 'number',
       $value: scaling,
@@ -131,6 +149,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const tokens = buildTokens({
     ownCss: readFileSync('src/tokens.css', 'utf8'),
     radixRadiusCss: readFileSync(`${radixDir}src/styles/tokens/radius.css`, 'utf8'),
+    roles: JSON.parse(readFileSync('tokens/roles.json', 'utf8')),
     colorScales: readColorScales(
       createRequire(`${radixDir}package.json`).resolve('@radix-ui/colors/package.json').replace(/package\.json$/, ''),
     ),

@@ -5,6 +5,7 @@ Repo de origen (código) de **Figma ⇄ Código**: un loop cerrado código → F
 - `src/tokens.css` — contrato de tokens (`--ds-*`) conectado a Radix. Es el único archivo que el sync Figma→código edita, siempre mediante PR.
 - `src/components/` — wrappers finos de `Button` y `Badge` con una API acotada (variant, size, color, radius).
 - `scripts/build-tokens.mjs` — parser: `tokens.css` + escala de Radix → `tokens/tokens.json` (DTCG con extensión `codeloop`). Ejecutar con `npm run tokens`.
+- `tokens/roles.json` — **roles de color** (`primary → indigo`, `danger → crimson`…). Fuente única: la leen los componentes (`src/roles.ts`, el tipo `Role` se deriva de sus claves), el parser (que valida que cada familia exista) y, en el sync inverso, el PR editará una línea de este archivo. La prop `color` de `Button` y `Badge` es un rol, no una familia de Radix.
 - `tokens/tokens.json` — manifest de tokens compartido con el plugin de Figma. Incluye las 31 escalas de color de Radix (hex sRGB, modos light/dark; las 6 neutras marcadas con `neutral: true`).
 - `src/App.tsx` — página de referencia visual con la matriz completa de variantes.
 

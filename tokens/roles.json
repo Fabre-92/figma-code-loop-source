@@ -1,0 +1,8 @@
+{
+  "neutral": "gray",
+  "primary": "indigo",
+  "danger": "crimson",
+  "success": "green",
+  "warning": "amber",
+  "info": "blue"
+}
