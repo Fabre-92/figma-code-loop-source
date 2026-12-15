@@ -4,7 +4,7 @@
 //  1) src/tokens.css            -> tokens EDITABLES (--ds-*). Figma puede cambiarlos (vía PR).
 //  2) Radix radius.css          -> la ESCALA (--radius-1..6): fórmulas calc(Npx * scaling * factor).
 //                                  Se guardan como DERIVADOS: valor resuelto + fórmula.
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 
@@ -27,7 +27,39 @@ export function readRadiusScale(radixRadiusCss) {
   return scale
 }
 
-export function buildTokens({ ownCss, radixRadiusCss }) {
+/** Las 6 escalas neutras de Radix (el resto son tonos). */
+export const NEUTRALS = ['gray', 'mauve', 'slate', 'sage', 'olive', 'sand']
+
+/**
+ * Lee las escalas 1-12 de @radix-ui/colors. Por familia hay <f>.css (light) y <f>-dark.css (dark).
+ * Solo se toma el hex sRGB: el bloque `@supports (color: color(display-p3 …))` se descarta
+ * porque Figma Variables guarda RGBA sRGB.
+ */
+export function readColorScales(colorsDir) {
+  const hexSteps = (css, family, label) => {
+    const srgb = css.split('@supports')[0] // lo que va antes del bloque p3
+    const steps = {}
+    for (const m of srgb.matchAll(new RegExp(`--${family}-(\\d+):\\s*(#[0-9a-fA-F]{6,8})\\s*;`, 'g'))) steps[m[1]] = m[2].toLowerCase()
+    for (let n = 1; n <= 12; n++)
+      if (!steps[n]) throw new Error(`Falta ${family}-${n} (${label}) en @radix-ui/colors: ¿cambió su formato?`)
+    return steps
+  }
+  const families = readdirSync(colorsDir)
+    .map((f) => /^([a-z]+)\.css$/.exec(f)?.[1])
+    .filter((f) => f && existsSync(`${colorsDir}/${f}-dark.css`))
+    .sort()
+  if (families.length === 0) throw new Error(`No se encontraron escalas de color en ${colorsDir}`)
+  const scales = {}
+  for (const f of families) {
+    scales[f] = {
+      light: hexSteps(readFileSync(`${colorsDir}/${f}.css`, 'utf8'), f, 'light'),
+      dark: hexSteps(readFileSync(`${colorsDir}/${f}-dark.css`, 'utf8'), f, 'dark'),
+    }
+  }
+  return scales
+}
+
+export function buildTokens({ ownCss, radixRadiusCss, colorScales = {} }) {
   const own = readCustomProps(ownCss)
   const num = (name) => {
     const v = Number(own.get(name))
@@ -61,8 +93,28 @@ export function buildTokens({ ownCss, radixRadiusCss }) {
     }
   }
 
+  const color = {}
+  for (const [family, { light, dark }] of Object.entries(colorScales)) {
+    color[family] = {}
+    for (let n = 1; n <= 12; n++) {
+      color[family][n] = {
+        $type: 'color',
+        $value: light[n], // por defecto = light; el valor de cada modo va explícito abajo
+        $extensions: {
+          codeloop: {
+            cssVar: `--${family}-${n}`,
+            editable: false, // la paleta es de Radix; el código manda
+            modes: { light: light[n], dark: dark[n] },
+            ...(NEUTRALS.includes(family) ? { neutral: true } : {}),
+          },
+        },
+      }
+    }
+  }
+
   return {
     radius,
+    ...(Object.keys(color).length ? { color } : {}),
     scaling: {
       $type: 'number',
       $value: scaling,
@@ -79,6 +131,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const tokens = buildTokens({
     ownCss: readFileSync('src/tokens.css', 'utf8'),
     radixRadiusCss: readFileSync(`${radixDir}src/styles/tokens/radius.css`, 'utf8'),
+    colorScales: readColorScales(
+      createRequire(`${radixDir}package.json`).resolve('@radix-ui/colors/package.json').replace(/package\.json$/, ''),
+    ),
   })
   writeFileSync('tokens/tokens.json', JSON.stringify(tokens, null, 2) + '\n')
   console.log('✓ tokens/tokens.json generado')
