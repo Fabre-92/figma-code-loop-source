@@ -65,6 +65,14 @@ export function readColorScales(colorsDir, themesColorsDir) {
     if (/^#[0-9a-f]{6}$/.test(v)) return v
     throw new Error(`--${family}-contrast tiene un valor que no sé leer: "${v}"`)
   }
+  // --<family>-surface: fondo translúcido de la variante surface. Vive en Radix Themes, una vez en el bloque
+  // light y otra en el dark (siempre hex de 8 dígitos; el p3 de después se ignora, como en el resto).
+  const surfaceOf = (family) => {
+    const css = readFileSync(`${themesColorsDir}/${family}.css`, 'utf8')
+    const hexes = [...css.matchAll(new RegExp(`--${family}-surface:\\s*(#[0-9a-fA-F]{8})\\s*;`, 'g'))].map((m) => m[1].toLowerCase())
+    if (hexes.length !== 2) throw new Error(`--${family}-surface: esperaba 2 valores hex (light y dark) en Radix Themes y hay ${hexes.length}: ¿cambió su formato?`)
+    return { light: hexes[0], dark: hexes[1] }
+  }
   const families = readdirSync(colorsDir)
     .map((f) => /^([a-z]+)\.css$/.exec(f)?.[1])
     .filter((f) => f && existsSync(`${colorsDir}/${f}-dark.css`))
@@ -80,6 +88,7 @@ export function readColorScales(colorsDir, themesColorsDir) {
         dark: alphaSteps(readFileSync(`${colorsDir}/${f}-dark-alpha.css`, 'utf8'), f, 'alfa dark'),
       },
       contrast: contrastOf(f),
+      surface: surfaceOf(f),
     }
   }
   return scales
@@ -123,7 +132,7 @@ export function buildTokens({ ownCss, radixRadiusCss, colorScales = {}, roles = 
   }
 
   const color = {}
-  for (const [family, { light, dark, alpha, contrast }] of Object.entries(colorScales)) {
+  for (const [family, { light, dark, alpha, contrast, surface }] of Object.entries(colorScales)) {
     color[family] = {}
     for (let n = 1; n <= 12; n++) {
       color[family][n] = {
@@ -154,6 +163,21 @@ export function buildTokens({ ownCss, radixRadiusCss, colorScales = {}, roles = 
             },
           },
         }
+      }
+    }
+    // Fondo de la variante surface (translúcido; distinto en light y dark).
+    if (surface) {
+      color[family].surface = {
+        $type: 'color',
+        $value: surface.light,
+        $extensions: {
+          codeloop: {
+            cssVar: `--${family}-surface`,
+            editable: false,
+            modes: { light: surface.light, dark: surface.dark },
+            ...(NEUTRALS.includes(family) ? { neutral: true } : {}),
+          },
+        },
       }
     }
     // Color del texto sobre el paso 9 (variante solid). Radix lo define una sola vez: vale para light y dark.

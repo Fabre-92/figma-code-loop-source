@@ -1,0 +1,22 @@
+{
+  "name": "Badge",
+  "source": "src/components/Badge.tsx",
+  "props": {
+    "variant": { "values": ["solid", "soft", "surface", "outline"], "default": "soft" },
+    "size": { "values": ["1", "2", "3"], "default": "1" },
+    "color": { "values": "@roles", "default": "primary" }
+  },
+  "text": { "characters": "Badge", "fontFamily": "Inter", "fontStyle": "Medium" },
+  "strokeWeight": 1,
+  "sizes": {
+    "1": { "paddingX": "Space:3", "paddingY": "Space:1", "gap": "Space:3", "radius": "Radius:1", "fontSize": 12, "lineHeight": 16 },
+    "2": { "paddingX": "Space:4", "paddingY": "Space:2", "gap": "Space:3", "radius": "Radius:2", "fontSize": 12, "lineHeight": 16 },
+    "3": { "paddingX": "Space:5", "paddingY": "Space:2", "gap": "Space:4", "radius": "Radius:2", "fontSize": 14, "lineHeight": 20 }
+  },
+  "variants": {
+    "solid": { "fill": "Roles:{color}/9", "text": "Roles:{color}/contrast" },
+    "soft": { "fill": "Roles:{color}/a3", "text": "Roles:{color}/a11" },
+    "surface": { "fill": "Roles:{color}/surface", "stroke": "Roles:{color}/a6", "text": "Roles:{color}/a11" },
+    "outline": { "stroke": "Roles:{color}/a8", "text": "Roles:{color}/a11" }
+  }
+}
