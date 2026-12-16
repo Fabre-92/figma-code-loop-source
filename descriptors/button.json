@@ -1,0 +1,19 @@
+{
+  "name": "Button",
+  "source": "src/components/Button.tsx",
+  "props": {
+    "variant": { "values": ["solid", "soft"], "default": "solid" },
+    "size": { "values": ["1", "2", "3"], "default": "2" },
+    "color": { "values": "@roles", "default": "primary" }
+  },
+  "text": { "characters": "Button", "fontFamily": "Inter", "fontStyle": "Medium" },
+  "sizes": {
+    "1": { "height": "Space:7", "paddingX": "Space:4", "gap": "Space:2", "radius": "Radius:1", "fontSize": 12, "lineHeight": 16 },
+    "2": { "height": "Space:8", "paddingX": "Space:5", "gap": "Space:4", "radius": "Radius:2", "fontSize": 14, "lineHeight": 20 },
+    "3": { "height": "Space:9", "paddingX": "Space:6", "gap": "Space:5", "radius": "Radius:3", "fontSize": 16, "lineHeight": 24 }
+  },
+  "variants": {
+    "solid": { "fill": "Roles:{color}/9", "text": "Roles:{color}/contrast" },
+    "soft": { "fill": "Roles:{color}/a3", "text": "Roles:{color}/a11" }
+  }
+}
