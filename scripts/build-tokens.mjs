@@ -97,7 +97,44 @@ export function readColorScales(colorsDir, themesColorsDir) {
 /** Mismo patrón que en el plugin: el rol pasa a ser un grupo de variables ("primary/9"). */
 export const ROLE_NAME_RE = /^[a-z][a-z0-9-]{0,29}$/
 
-export function buildTokens({ ownCss, radixRadiusCss, colorScales = {}, roles = {} }) {
+/** Sección `typography` del manifest: cada token con su variable CSS de Radix (solo lectura: sale de Radix, no de Figma). */
+function typographySection(t) {
+  const leaf = (type, value, cssVar, extra = {}) => ({ $type: type, $value: value, $extensions: { codeloop: { cssVar, editable: false, ...extra } } })
+  const group = (name, cssName, type, fmt, extra = () => ({})) =>
+    Object.fromEntries(Object.entries(t[name]).map(([k, v]) => [k, leaf(type, fmt(v), `--${cssName}-${k}`, extra(v))]))
+  return {
+    fontSize: group('fontSize', 'font-size', 'dimension', (v) => `${v.value}px`, (v) => ({ formula: { basePx: v.basePx, multiply: ['scaling'] } })),
+    lineHeight: group('lineHeight', 'line-height', 'dimension', (v) => `${v.value}px`, (v) => ({ formula: { basePx: v.basePx, multiply: ['scaling'] } })),
+    headingLineHeight: group('headingLineHeight', 'heading-line-height', 'dimension', (v) => `${v.value}px`, (v) => ({ formula: { basePx: v.basePx, multiply: ['scaling'] } })),
+    letterSpacing: Object.fromEntries(Object.entries(t.letterSpacing).map(([k, v]) => [k, leaf('number', v, `--letter-spacing-${k}`, { unit: 'em' })])),
+    fontWeight: Object.fromEntries(Object.entries(t.fontWeight).map(([k, v]) => [k, leaf('number', v, `--font-weight-${k}`)])),
+  }
+}
+
+/**
+ * Tipografía de Radix (typography.css): tamaños, interlineados (texto y heading), espaciado entre letras y pesos.
+ * Los px ya llevan el --scaling aplicado (como radius); el espaciado se guarda en em tal cual lo define Radix.
+ */
+export function readTypography(typographyCss, scaling) {
+  const px = (name) => {
+    const out = {}
+    const re = new RegExp(`(?<![\\w-])--${name}-(\\d):\\s*calc\\(\\s*([\\d.]+)px\\s*\\*\\s*var\\(--scaling\\)\\s*\\)`, 'g')
+    for (const m of typographyCss.matchAll(re)) out[m[1]] = { basePx: Number(m[2]), value: Math.round(Number(m[2]) * scaling * 100) / 100 }
+    return out
+  }
+  const em = {}
+  for (const m of typographyCss.matchAll(/(?<![\w-])--letter-spacing-(\d):\s*(-?[\d.]+)em\s*;/g)) em[m[1]] = Number(m[2])
+  const weights = {}
+  for (const m of typographyCss.matchAll(/(?<![\w-])--font-weight-(light|regular|medium|bold):\s*(\d+)\s*;/g)) weights[m[1]] = Number(m[2])
+  const t = { fontSize: px('font-size'), lineHeight: px('line-height'), headingLineHeight: px('heading-line-height'), letterSpacing: em, fontWeight: weights }
+  for (const [k, v] of Object.entries(t)) {
+    const want = k === 'fontWeight' ? 4 : 9
+    if (Object.keys(v).length !== want) throw new Error(`Tipografía: esperaba ${want} valores de ${k} en typography.css y hay ${Object.keys(v).length} (¿cambió el formato de Radix?)`)
+  }
+  return t
+}
+
+export function buildTokens({ ownCss, radixRadiusCss, colorScales = {}, roles = {}, typographyCss }) {
   const own = readCustomProps(ownCss)
   const num = (name) => {
     const v = Number(own.get(name))
@@ -213,6 +250,7 @@ export function buildTokens({ ownCss, radixRadiusCss, colorScales = {}, roles = 
 
   return {
     radius,
+    ...(typographyCss ? { typography: typographySection(readTypography(typographyCss, scaling)) } : {}),
     ...(Object.keys(color).length ? { color } : {}),
     ...(Object.keys(rolesOut).length ? { roles: rolesOut } : {}),
     scaling: {
@@ -232,6 +270,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     ownCss: readFileSync('src/tokens.css', 'utf8'),
     radixRadiusCss: readFileSync(`${radixDir}src/styles/tokens/radius.css`, 'utf8'),
     roles: JSON.parse(readFileSync('tokens/roles.json', 'utf8')),
+    typographyCss: readFileSync(`${radixDir}src/styles/tokens/typography.css`, 'utf8'),
     colorScales: readColorScales(
       createRequire(`${radixDir}package.json`).resolve('@radix-ui/colors/package.json').replace(/package\.json$/, ''),
       `${radixDir}src/styles/tokens/colors`,
