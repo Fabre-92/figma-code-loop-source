@@ -1,0 +1,52 @@
+{
+  "name": "Card",
+  "kind": "surface",
+  "props": {
+    "variant": {
+      "values": [
+        "surface",
+        "ghost"
+      ]
+    },
+    "size": {
+      "values": [
+        "1",
+        "2",
+        "3"
+      ]
+    }
+  },
+  "width": 280,
+  "fontFamily": "Inter",
+  "sizes": {
+    "1": {
+      "padding": "Space:5",
+      "gap": "Space:2",
+      "radius": "Radius:4",
+      "textStyle": "Text/1"
+    },
+    "2": {
+      "padding": "Space:6",
+      "gap": "Space:2",
+      "radius": "Radius:4",
+      "textStyle": "Text/2"
+    },
+    "3": {
+      "padding": "Space:7",
+      "gap": "Space:2",
+      "radius": "Radius:5",
+      "textStyle": "Text/3"
+    }
+  },
+  "variants": {
+    "surface": {
+      "fill": "neutral/surface",
+      "stroke": "neutral/a6"
+    },
+    "ghost": {}
+  },
+  "colors": {
+    "title": "neutral/12",
+    "description": "neutral/11"
+  }
+}

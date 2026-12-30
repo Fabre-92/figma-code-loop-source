@@ -1,0 +1,32 @@
+{
+  "name": "Separator",
+  "kind": "separator",
+  "props": {
+    "orientation": {
+      "values": [
+        "horizontal",
+        "vertical"
+      ]
+    },
+    "size": {
+      "values": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "color": {
+      "values": "@roles",
+      "only": [
+        "neutral",
+        "primary"
+      ]
+    }
+  },
+  "lengths": {
+    "1": 16,
+    "2": 32,
+    "3": 64
+  },
+  "color": "Roles:{color}/a6"
+}
