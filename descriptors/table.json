@@ -1,0 +1,67 @@
+{
+  "name": "Table",
+  "kind": "table",
+  "props": {
+    "variant": {
+      "values": [
+        "surface",
+        "ghost"
+      ]
+    },
+    "size": {
+      "values": [
+        "1",
+        "2",
+        "3"
+      ]
+    }
+  },
+  "width": 420,
+  "fontFamily": "Inter",
+  "header": [
+    "Nombre",
+    "Rol",
+    "Estado"
+  ],
+  "rows": [
+    [
+      "Ana",
+      "Diseño",
+      "Activo"
+    ],
+    [
+      "Luis",
+      "Código",
+      "Activo"
+    ],
+    [
+      "Marta",
+      "Producto",
+      "Ausente"
+    ]
+  ],
+  "sizes": {
+    "1": {
+      "padding": "Space:3",
+      "radius": "Radius:3",
+      "textStyle": "Text/1"
+    },
+    "2": {
+      "padding": "Space:4",
+      "radius": "Radius:4",
+      "textStyle": "Text/2"
+    },
+    "3": {
+      "padding": "Space:5",
+      "radius": "Radius:4",
+      "textStyle": "Text/3"
+    }
+  },
+  "colors": {
+    "text": "neutral/12",
+    "line": "neutral/a5",
+    "border": "neutral/a6",
+    "headerFill": "neutral/a2",
+    "fill": "neutral/surface"
+  }
+}

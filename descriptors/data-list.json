@@ -1,0 +1,54 @@
+{
+  "name": "DataList",
+  "kind": "data-list",
+  "props": {
+    "orientation": {
+      "values": [
+        "horizontal",
+        "vertical"
+      ]
+    },
+    "size": {
+      "values": [
+        "1",
+        "2",
+        "3"
+      ]
+    }
+  },
+  "width": 320,
+  "labelWidth": 96,
+  "fontFamily": "Inter",
+  "items": [
+    [
+      "Estado",
+      "Activo"
+    ],
+    [
+      "Nombre",
+      "Ana García"
+    ],
+    [
+      "Correo",
+      "ana@ejemplo.com"
+    ]
+  ],
+  "sizes": {
+    "1": {
+      "gap": "Space:4",
+      "textStyle": "Text/1"
+    },
+    "2": {
+      "gap": "Space:5",
+      "textStyle": "Text/2"
+    },
+    "3": {
+      "gap": "Space:5",
+      "textStyle": "Text/3"
+    }
+  },
+  "colors": {
+    "label": "neutral/11",
+    "value": "neutral/12"
+  }
+}
