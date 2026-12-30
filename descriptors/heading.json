@@ -1,0 +1,45 @@
+{
+  "name": "Heading",
+  "kind": "text",
+  "props": {
+    "size": {
+      "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "default": "6"
+    },
+    "weight": {
+      "values": [
+        "regular",
+        "medium",
+        "bold"
+      ],
+      "default": "bold"
+    },
+    "color": {
+      "values": "@roles",
+      "default": "neutral",
+      "only": [
+        "neutral",
+        "primary"
+      ]
+    }
+  },
+  "text": {
+    "characters": "El veloz murciélago hindú",
+    "fontFamily": "Inter"
+  },
+  "textStyle": "Heading/{size}/{Weight}",
+  "color": {
+    "neutral": "Roles:{color}/12",
+    "default": "Roles:{color}/a11"
+  }
+}
