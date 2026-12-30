@@ -1,0 +1,53 @@
+{
+  "name": "HoverCard",
+  "kind": "hover-card",
+  "props": {
+    "size": {
+      "values": [
+        "1",
+        "2",
+        "3"
+      ]
+    }
+  },
+  "fontFamily": "Inter",
+  "content": {
+    "initials": "AG",
+    "name": "Ana García",
+    "description": "Diseñadora de producto. Trabaja en el sistema de diseño."
+  },
+  "sizes": {
+    "1": {
+      "width": 260,
+      "padding": "Space:4",
+      "gap": "Space:3",
+      "radius": "Radius:3",
+      "textStyle": "Text/1",
+      "avatar": 32
+    },
+    "2": {
+      "width": 300,
+      "padding": "Space:5",
+      "gap": "Space:3",
+      "radius": "Radius:4",
+      "textStyle": "Text/2",
+      "avatar": 40
+    },
+    "3": {
+      "width": 340,
+      "padding": "Space:6",
+      "gap": "Space:4",
+      "radius": "Radius:4",
+      "textStyle": "Text/3",
+      "avatar": 48
+    }
+  },
+  "colors": {
+    "panel": "Roles:neutral/1",
+    "border": "Roles:neutral/a6",
+    "title": "Roles:neutral/12",
+    "text": "Roles:neutral/11",
+    "avatarFill": "Roles:neutral/a3",
+    "avatarText": "Roles:neutral/11"
+  }
+}

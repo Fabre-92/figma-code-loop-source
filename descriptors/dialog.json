@@ -1,0 +1,65 @@
+{
+  "name": "Dialog",
+  "kind": "dialog",
+  "props": {
+    "size": {
+      "values": [
+        "1",
+        "2",
+        "3"
+      ]
+    }
+  },
+  "fontFamily": "Inter",
+  "content": {
+    "title": "Editar perfil",
+    "description": "Cambia tus datos y guarda cuando termines.",
+    "cancel": "Cancelar",
+    "action": "Guardar"
+  },
+  "sizes": {
+    "1": {
+      "width": 360,
+      "padding": "Space:5",
+      "gap": "Space:3",
+      "radius": "Radius:4",
+      "titleStyle": "Heading/4/Bold",
+      "textStyle": "Text/1",
+      "buttonHeight": "Space:7",
+      "buttonPadding": "Space:4",
+      "buttonRadius": "Radius:2"
+    },
+    "2": {
+      "width": 440,
+      "padding": "Space:6",
+      "gap": "Space:4",
+      "radius": "Radius:5",
+      "titleStyle": "Heading/5/Bold",
+      "textStyle": "Text/2",
+      "buttonHeight": "Space:8",
+      "buttonPadding": "Space:5",
+      "buttonRadius": "Radius:3"
+    },
+    "3": {
+      "width": 520,
+      "padding": "Space:7",
+      "gap": "Space:4",
+      "radius": "Radius:5",
+      "titleStyle": "Heading/6/Bold",
+      "textStyle": "Text/3",
+      "buttonHeight": "Space:9",
+      "buttonPadding": "Space:5",
+      "buttonRadius": "Radius:3"
+    }
+  },
+  "colors": {
+    "panel": "Roles:neutral/1",
+    "border": "Roles:neutral/a6",
+    "title": "Roles:neutral/12",
+    "text": "Roles:neutral/11",
+    "cancelFill": "Roles:neutral/a3",
+    "cancelText": "Roles:neutral/11",
+    "actionFill": "Roles:primary/9",
+    "actionText": "Roles:primary/contrast"
+  }
+}

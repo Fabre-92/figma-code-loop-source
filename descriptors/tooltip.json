@@ -1,0 +1,26 @@
+{
+  "name": "Tooltip",
+  "kind": "tooltip",
+  "props": {
+    "side": {
+      "values": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    }
+  },
+  "fontFamily": "Inter",
+  "content": {
+    "text": "Texto de ayuda"
+  },
+  "paddingX": "Space:3",
+  "paddingY": "Space:2",
+  "radius": "Radius:2",
+  "textStyle": "Text/1",
+  "colors": {
+    "fill": "Roles:neutral/12",
+    "text": "Roles:neutral/1"
+  }
+}

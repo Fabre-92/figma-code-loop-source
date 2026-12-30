@@ -1,0 +1,46 @@
+{
+  "name": "Popover",
+  "kind": "popover",
+  "props": {
+    "size": {
+      "values": [
+        "1",
+        "2",
+        "3"
+      ]
+    }
+  },
+  "fontFamily": "Inter",
+  "content": {
+    "text": "Contenido del popover. Aquí va la información adicional."
+  },
+  "sizes": {
+    "1": {
+      "width": 240,
+      "padding": "Space:4",
+      "gap": "Space:2",
+      "radius": "Radius:3",
+      "textStyle": "Text/1"
+    },
+    "2": {
+      "width": 280,
+      "padding": "Space:5",
+      "gap": "Space:3",
+      "radius": "Radius:4",
+      "textStyle": "Text/2"
+    },
+    "3": {
+      "width": 320,
+      "padding": "Space:6",
+      "gap": "Space:3",
+      "radius": "Radius:4",
+      "textStyle": "Text/3"
+    }
+  },
+  "colors": {
+    "panel": "Roles:neutral/1",
+    "border": "Roles:neutral/a6",
+    "title": "Roles:neutral/12",
+    "text": "Roles:neutral/11"
+  }
+}
