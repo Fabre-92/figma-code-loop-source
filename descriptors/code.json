@@ -1,0 +1,72 @@
+{
+  "name": "Code",
+  "kind": "chip",
+  "props": {
+    "variant": {
+      "values": [
+        "solid",
+        "soft",
+        "outline",
+        "ghost"
+      ]
+    },
+    "size": {
+      "values": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "color": {
+      "values": "@roles",
+      "only": [
+        "neutral",
+        "primary"
+      ]
+    }
+  },
+  "text": {
+    "characters": "console.log()",
+    "fontFamily": "Roboto Mono"
+  },
+  "sizes": {
+    "1": {
+      "paddingX": "Space:2",
+      "paddingY": "Space:1",
+      "radius": "Radius:1",
+      "fontSize": 12,
+      "fontStyle": "Regular"
+    },
+    "2": {
+      "paddingX": "Space:2",
+      "paddingY": "Space:1",
+      "radius": "Radius:2",
+      "fontSize": 14,
+      "fontStyle": "Regular"
+    },
+    "3": {
+      "paddingX": "Space:3",
+      "paddingY": "Space:1",
+      "radius": "Radius:2",
+      "fontSize": 16,
+      "fontStyle": "Regular"
+    }
+  },
+  "variants": {
+    "solid": {
+      "fill": "Roles:{color}/9",
+      "text": "Roles:{color}/contrast"
+    },
+    "soft": {
+      "fill": "Roles:{color}/a3",
+      "text": "Roles:{color}/a11"
+    },
+    "outline": {
+      "stroke": "Roles:{color}/a7",
+      "text": "Roles:{color}/a11"
+    },
+    "ghost": {
+      "text": "Roles:{color}/a11"
+    }
+  }
+}
