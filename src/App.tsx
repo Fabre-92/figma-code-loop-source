@@ -1,8 +1,8 @@
 import { Flex, Heading, Table, Text } from '@radix-ui/themes'
 import { Badge, Button, ROLES } from './components'
 
-// Referencia visual: la matriz completa de variantes de cada componente.
-// Es lo que Figma tendrá que reproducir en la Fase 2.
+// Visual reference: the full variant matrix of each component.
+// It is what Figma reproduces.
 const colors = ROLES
 const sizes = ['1', '2', '3'] as const
 const buttonVariants = ['solid', 'soft', 'surface', 'outline', 'ghost'] as const
@@ -11,7 +11,7 @@ const badgeVariants = ['solid', 'soft', 'surface', 'outline'] as const
 export default function App() {
   return (
     <Flex direction="column" gap="6" p="6">
-      <Heading size="7">Design system · referencia visual</Heading>
+      <Heading size="7">Design system · visual reference</Heading>
 
       <section>
         <Heading size="5" mb="3">Button</Heading>

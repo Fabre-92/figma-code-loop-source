@@ -36,14 +36,14 @@
   },
   "width": 240,
   "text": {
-    "characters": "Escribe algo…",
+    "characters": "Type something\u2026",
     "property": "Placeholder",
     "fontFamily": "Inter",
     "fontStyle": "Regular",
     "byState": {
       "filled": {
         "property": "Value",
-        "characters": "Texto escrito"
+        "characters": "Typed text"
       }
     }
   },

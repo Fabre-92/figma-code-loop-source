@@ -36,14 +36,14 @@
   },
   "width": 240,
   "text": {
-    "characters": "Escribe algo…",
+    "characters": "Type something\u2026",
     "property": "Placeholder",
     "fontFamily": "Inter",
     "fontStyle": "Regular",
     "byState": {
       "filled": {
         "property": "Value",
-        "characters": "Texto escrito en varias líneas, que salta solo al llegar al borde."
+        "characters": "Text written over several lines, wrapping on its own when it reaches the edge."
       }
     }
   },

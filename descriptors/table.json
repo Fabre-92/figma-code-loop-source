@@ -19,25 +19,25 @@
   "width": 420,
   "fontFamily": "Inter",
   "header": [
-    "Nombre",
-    "Rol",
-    "Estado"
+    "Name",
+    "Role",
+    "Status"
   ],
   "rows": [
     [
-      "Ana",
-      "Diseño",
-      "Activo"
+      "Anna",
+      "Design",
+      "Active"
     ],
     [
-      "Luis",
-      "Código",
-      "Activo"
+      "Louis",
+      "Code",
+      "Active"
     ],
     [
-      "Marta",
-      "Producto",
-      "Ausente"
+      "Martha",
+      "Product",
+      "Away"
     ]
   ],
   "sizes": {

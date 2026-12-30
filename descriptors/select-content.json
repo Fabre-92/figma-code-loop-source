@@ -25,9 +25,9 @@
   "width": 240,
   "fontFamily": "Inter",
   "items": [
-    "Opción 1",
-    "Opción 2",
-    "Opción 3"
+    "Option 1",
+    "Option 2",
+    "Option 3"
   ],
   "checked": 0,
   "highlighted": 1,

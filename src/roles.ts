@@ -3,15 +3,15 @@ import type { Button as RadixButton } from '@radix-ui/themes'
 import type { ComponentProps } from 'react'
 
 /**
- * Roles de color: nombres propios (primary, danger…) que apuntan a una familia de Radix.
- * La fuente es tokens/roles.json: cambiar el tono de un rol = cambiar una línea de ese archivo.
- * El tipo `Role` se DERIVA de sus claves, así que añadir o quitar un rol cambia la API de los
- * componentes sin tocar más código.
+ * Color roles: your own names (primary, danger…) pointing to a Radix family.
+ * The source is tokens/roles.json: changing a role's hue = changing one line of that file.
+ * The `Role` type is DERIVED from its keys, so adding or removing a role changes the
+ * components' API without touching any other code.
  */
 export type Role = keyof typeof rolesJson
 export const ROLES = Object.keys(rolesJson) as Role[]
 
 type RadixColor = NonNullable<ComponentProps<typeof RadixButton>['color']>
 
-/** Familia de Radix que pinta un rol. (El parser valida que cada familia exista.) */
+/** Radix family that paints a role. (The parser validates that each family exists.) */
 export const familyOf = (role: Role) => rolesJson[role] as RadixColor

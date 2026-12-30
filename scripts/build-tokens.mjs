@@ -1,91 +1,91 @@
-// Parser de tokens: CSS custom properties -> tokens.json (DTCG + extensión "codeloop").
+// Token parser: CSS custom properties -> tokens.json (DTCG + "codeloop" extension).
 //
-// Dos fuentes, dos papeles:
-//  1) src/tokens.css            -> tokens EDITABLES (--ds-*). Figma puede cambiarlos (vía PR).
-//  2) Radix radius.css          -> la ESCALA (--radius-1..6): fórmulas calc(Npx * scaling * factor).
-//                                  Se guardan como DERIVADOS: valor resuelto + fórmula.
+// Two sources, two roles:
+//  1) src/tokens.css            -> EDITABLE tokens (--ds-*). Figma can change them (through a PR).
+//  2) Radix radius.css          -> the SCALE (--radius-1..6): calc(Npx * scaling * factor) formulas.
+//                                  Stored as DERIVED: resolved value + formula.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 
 const round = (n) => Math.round(n * 10000) / 10000
 
-/** Lee `--nombre: valor;` de un bloque de CSS. Devuelve Map(nombre -> valor crudo). */
+/** Reads `--name: value;` from a CSS block. Returns Map(name -> raw value). */
 export function readCustomProps(css) {
-  const clean = css.replace(/\/\*[\s\S]*?\*\//g, '') // fuera comentarios
+  const clean = css.replace(/\/\*[\s\S]*?\*\//g, '') // strip comments
   const props = new Map()
   for (const m of clean.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) props.set(m[1], m[2].trim())
   return props
 }
 
-/** Lee la escala de radius de Radix: --radius-N: calc(Xpx * var(--scaling) * var(--radius-factor)). */
+/** Reads the Radix radius scale: --radius-N: calc(Xpx * var(--scaling) * var(--radius-factor)). */
 export function readRadiusScale(radixRadiusCss) {
   const scale = []
   const re = /(--radius-(\d)):\s*calc\(\s*([\d.]+)px\s*\*\s*var\(--scaling\)\s*\*\s*var\(--radius-factor\)\s*\)/g
   for (const m of radixRadiusCss.matchAll(re)) scale.push({ cssVar: m[1], step: m[2], basePx: Number(m[3]) })
-  if (scale.length === 0) throw new Error('No se encontró la escala --radius-N en el CSS de Radix (¿cambió su formato?)')
+  if (scale.length === 0) throw new Error('The --radius-N scale was not found in the Radix CSS (did its format change?)')
   return scale
 }
 
-/** Las 6 escalas neutras de Radix (el resto son tonos). */
+/** The 6 neutral Radix scales (the rest are hues). */
 export const NEUTRALS = ['gray', 'mauve', 'slate', 'sage', 'olive', 'sand']
 
 /**
- * Lee las escalas 1-12 de @radix-ui/colors. Por familia hay <f>.css (light) y <f>-dark.css (dark).
- * Solo se toma el hex sRGB: el bloque `@supports (color: color(display-p3 …))` se descarta
- * porque Figma Variables guarda RGBA sRGB.
+ * Reads the 1-12 scales from @radix-ui/colors. Each family has <f>.css (light) and <f>-dark.css (dark).
+ * Only the sRGB hex is taken: the `@supports (color: color(display-p3 …))` block is discarded
+ * because Figma Variables store sRGB RGBA.
  */
 export function readColorScales(colorsDir, themesColorsDir) {
   const hexSteps = (css, family, label) => {
-    const srgb = css.split('@supports')[0] // lo que va antes del bloque p3
+    const srgb = css.split('@supports')[0] // what comes before the p3 block
     const steps = {}
     for (const m of srgb.matchAll(new RegExp(`--${family}-(\\d+):\\s*(#[0-9a-fA-F]{6,8})\\s*;`, 'g'))) steps[m[1]] = m[2].toLowerCase()
     for (let n = 1; n <= 12; n++)
-      if (!steps[n]) throw new Error(`Falta ${family}-${n} (${label}) en @radix-ui/colors: ¿cambió su formato?`)
+      if (!steps[n]) throw new Error(`${family}-${n} (${label}) is missing in @radix-ui/colors: did its format change?`)
     return steps
   }
-  // Escalas alfa (--indigo-a1…a12) en el bloque sRGB. Radix escribe #RRGGBBAA, pero si el alfa es opaco
-  // (FF) omite esos dos dígitos y deja #RRGGBB (p. ej. --amber-a11): se normaliza siempre a 8 dígitos.
+  // Alpha scales (--indigo-a1…a12) in the sRGB block. Radix writes #RRGGBBAA, but if the alpha is opaque
+  // (FF) it drops those two digits and leaves #RRGGBB (e.g. --amber-a11): always normalized to 8 digits.
   const alphaSteps = (css, family, label) => {
     const srgb = css.split('@supports')[0]
     const steps = {}
     for (const m of srgb.matchAll(new RegExp(`--${family}-a(\\d+):\\s*(#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?)\\s*;`, 'g')))
       steps[m[1]] = (m[2].length === 7 ? m[2] + 'ff' : m[2]).toLowerCase()
     for (let n = 1; n <= 12; n++)
-      if (!steps[n]) throw new Error(`Falta ${family}-a${n} (${label}) en @radix-ui/colors: ¿cambió su formato?`)
+      if (!steps[n]) throw new Error(`${family}-a${n} (${label}) is missing in @radix-ui/colors: did its format change?`)
     return steps
   }
-  // --<family>-contrast vive en Radix Themes (no en @radix-ui/colors): un solo valor, igual en light y dark.
+  // --<family>-contrast lives in Radix Themes (not in @radix-ui/colors): a single value for light and dark.
   const contrastOf = (family) => {
     const css = readFileSync(`${themesColorsDir}/${family}.css`, 'utf8')
     const m = new RegExp(`--${family}-contrast:\\s*([^;]+);`).exec(css)
-    if (!m) throw new Error(`Falta --${family}-contrast en Radix Themes: ¿cambió su formato?`)
+    if (!m) throw new Error(`--${family}-contrast is missing in Radix Themes: did its format change?`)
     const v = m[1].trim().toLowerCase()
     if (v === 'white') return '#ffffff'
     if (/^#[0-9a-f]{6}$/.test(v)) return v
-    throw new Error(`--${family}-contrast tiene un valor que no sé leer: "${v}"`)
+    throw new Error(`--${family}-contrast has a value this script cannot read: "${v}"`)
   }
-  // --<family>-surface: fondo translúcido de la variante surface. Vive en Radix Themes, una vez en el bloque
-  // light y otra en el dark (siempre hex de 8 dígitos; el p3 de después se ignora, como en el resto).
+  // --<family>-surface: translucent background of the surface variant. Lives in Radix Themes, once in the
+  // light block and once in the dark one (always 8-digit hex; the later p3 is ignored, as elsewhere).
   const surfaceOf = (family) => {
     const css = readFileSync(`${themesColorsDir}/${family}.css`, 'utf8')
     const hexes = [...css.matchAll(new RegExp(`--${family}-surface:\\s*(#[0-9a-fA-F]{8})\\s*;`, 'g'))].map((m) => m[1].toLowerCase())
-    if (hexes.length !== 2) throw new Error(`--${family}-surface: esperaba 2 valores hex (light y dark) en Radix Themes y hay ${hexes.length}: ¿cambió su formato?`)
+    if (hexes.length !== 2) throw new Error(`--${family}-surface: expected 2 hex values (light and dark) in Radix Themes and found ${hexes.length}: did its format change?`)
     return { light: hexes[0], dark: hexes[1] }
   }
   const families = readdirSync(colorsDir)
     .map((f) => /^([a-z]+)\.css$/.exec(f)?.[1])
     .filter((f) => f && existsSync(`${colorsDir}/${f}-dark.css`))
     .sort()
-  if (families.length === 0) throw new Error(`No se encontraron escalas de color en ${colorsDir}`)
+  if (families.length === 0) throw new Error(`No color scales found in ${colorsDir}`)
   const scales = {}
   for (const f of families) {
     scales[f] = {
       light: hexSteps(readFileSync(`${colorsDir}/${f}.css`, 'utf8'), f, 'light'),
       dark: hexSteps(readFileSync(`${colorsDir}/${f}-dark.css`, 'utf8'), f, 'dark'),
       alpha: {
-        light: alphaSteps(readFileSync(`${colorsDir}/${f}-alpha.css`, 'utf8'), f, 'alfa light'),
-        dark: alphaSteps(readFileSync(`${colorsDir}/${f}-dark-alpha.css`, 'utf8'), f, 'alfa dark'),
+        light: alphaSteps(readFileSync(`${colorsDir}/${f}-alpha.css`, 'utf8'), f, 'alpha light'),
+        dark: alphaSteps(readFileSync(`${colorsDir}/${f}-dark-alpha.css`, 'utf8'), f, 'alpha dark'),
       },
       contrast: contrastOf(f),
       surface: surfaceOf(f),
@@ -94,10 +94,10 @@ export function readColorScales(colorsDir, themesColorsDir) {
   return scales
 }
 
-/** Mismo patrón que en el plugin: el rol pasa a ser un grupo de variables ("primary/9"). */
+/** Same pattern as in the plugin: the role becomes a variable group ("primary/9"). */
 export const ROLE_NAME_RE = /^[a-z][a-z0-9-]{0,29}$/
 
-/** Sección `typography` del manifest: cada token con su variable CSS de Radix (solo lectura: sale de Radix, no de Figma). */
+/** `typography` section of the manifest: each token with its Radix CSS variable (read-only: it comes from Radix, not Figma). */
 function typographySection(t) {
   const leaf = (type, value, cssVar, extra = {}) => ({ $type: type, $value: value, $extensions: { codeloop: { cssVar, editable: false, ...extra } } })
   const group = (name, cssName, type, fmt, extra = () => ({})) =>
@@ -112,8 +112,8 @@ function typographySection(t) {
 }
 
 /**
- * Tipografía de Radix (typography.css): tamaños, interlineados (texto y heading), espaciado entre letras y pesos.
- * Los px ya llevan el --scaling aplicado (como radius); el espaciado se guarda en em tal cual lo define Radix.
+ * Radix typography (typography.css): sizes, line heights (text and heading), letter spacing and weights.
+ * The px values already include --scaling (like radius); letter spacing is stored in em as Radix defines it.
  */
 export function readTypography(typographyCss, scaling) {
   const px = (name) => {
@@ -129,7 +129,7 @@ export function readTypography(typographyCss, scaling) {
   const t = { fontSize: px('font-size'), lineHeight: px('line-height'), headingLineHeight: px('heading-line-height'), letterSpacing: em, fontWeight: weights }
   for (const [k, v] of Object.entries(t)) {
     const want = k === 'fontWeight' ? 4 : 9
-    if (Object.keys(v).length !== want) throw new Error(`Tipografía: esperaba ${want} valores de ${k} en typography.css y hay ${Object.keys(v).length} (¿cambió el formato de Radix?)`)
+    if (Object.keys(v).length !== want) throw new Error(`Typography: expected ${want} values of ${k} in typography.css and found ${Object.keys(v).length} (did the Radix format change?)`)
   }
   return t
 }
@@ -138,7 +138,7 @@ export function buildTokens({ ownCss, radixRadiusCss, colorScales = {}, roles = 
   const own = readCustomProps(ownCss)
   const num = (name) => {
     const v = Number(own.get(name))
-    if (!Number.isFinite(v)) throw new Error(`${name} no está definido como número en tokens.css`)
+    if (!Number.isFinite(v)) throw new Error(`${name} is not defined as a number in tokens.css`)
     return v
   }
   const factor = num('--ds-radius-factor')
@@ -148,7 +148,7 @@ export function buildTokens({ ownCss, radixRadiusCss, colorScales = {}, roles = 
     factor: {
       $type: 'number',
       $value: factor,
-      $description: 'Multiplicador global de la escala de radius (0 = recto).',
+      $description: 'Global multiplier of the radius scale (0 = square).',
       $extensions: { codeloop: { cssVar: '--ds-radius-factor', file: 'src/tokens.css', editable: true } },
     },
   }
@@ -161,7 +161,7 @@ export function buildTokens({ ownCss, radixRadiusCss, colorScales = {}, roles = 
           cssVar,
           editable: false,
           derivedFrom: ['radius.factor', 'scaling'],
-          // Fórmula para que el plugin recalcule en Figma: basePx * scaling * radius.factor
+          // Formula so the plugin can recompute in Figma: basePx * scaling * radius.factor
           formula: { basePx, multiply: ['scaling', 'radius.factor'] },
         },
       },
@@ -174,18 +174,18 @@ export function buildTokens({ ownCss, radixRadiusCss, colorScales = {}, roles = 
     for (let n = 1; n <= 12; n++) {
       color[family][n] = {
         $type: 'color',
-        $value: light[n], // por defecto = light; el valor de cada modo va explícito abajo
+        $value: light[n], // default = light; each mode's value is explicit below
         $extensions: {
           codeloop: {
             cssVar: `--${family}-${n}`,
-            editable: false, // la paleta es de Radix; el código manda
+            editable: false, // the palette belongs to Radix; the code rules
             modes: { light: light[n], dark: dark[n] },
             ...(NEUTRALS.includes(family) ? { neutral: true } : {}),
           },
         },
       }
     }
-    // Escala alfa: Radix la usa para fondos translúcidos (p. ej. el fondo de la variante soft = a3).
+    // Alpha scale: Radix uses it for translucent backgrounds (e.g. the soft variant background = a3).
     if (alpha) {
       for (let n = 1; n <= 12; n++) {
         color[family][`a${n}`] = {
@@ -202,7 +202,7 @@ export function buildTokens({ ownCss, radixRadiusCss, colorScales = {}, roles = 
         }
       }
     }
-    // Fondo de la variante surface (translúcido; distinto en light y dark).
+    // Background of the surface variant (translucent; different in light and dark).
     if (surface) {
       color[family].surface = {
         $type: 'color',
@@ -217,7 +217,7 @@ export function buildTokens({ ownCss, radixRadiusCss, colorScales = {}, roles = 
         },
       }
     }
-    // Color del texto sobre el paso 9 (variante solid). Radix lo define una sola vez: vale para light y dark.
+    // Text color on step 9 (solid variant). Radix defines it once: valid for light and dark.
     if (contrast) {
       color[family].contrast = {
         $type: 'color',
@@ -234,16 +234,16 @@ export function buildTokens({ ownCss, radixRadiusCss, colorScales = {}, roles = 
     }
   }
 
-  // Roles (tokens/roles.json): nombre propio -> familia. Se validan contra las escalas que existen.
+  // Roles (tokens/roles.json): your own name -> family. Validated against the existing scales.
   const rolesOut = {}
   for (const [name, family] of Object.entries(roles)) {
-    if (!ROLE_NAME_RE.test(name)) throw new Error(`Nombre de rol no válido en roles.json: "${name}"`)
+    if (!ROLE_NAME_RE.test(name)) throw new Error(`Invalid role name in roles.json: "${name}"`)
     if (Object.keys(color).length && !color[family])
-      throw new Error(`El rol "${name}" apunta a "${family}", que no es una familia de color de Radix`)
+      throw new Error(`Role "${name}" points to "${family}", which is not a Radix color family`)
     rolesOut[name] = {
       $type: 'string',
       $value: family,
-      $description: `Familia de color que pinta el rol "${name}".`,
+      $description: `Color family that paints the "${name}" role.`,
       $extensions: { codeloop: { file: 'tokens/roles.json', editable: true } },
     }
   }
@@ -256,7 +256,7 @@ export function buildTokens({ ownCss, radixRadiusCss, colorScales = {}, roles = 
     scaling: {
       $type: 'number',
       $value: scaling,
-      $description: 'Multiplicador global de espacio y tipografía (1 = 100%).',
+      $description: 'Global multiplier for space and typography (1 = 100%).',
       $extensions: { codeloop: { cssVar: '--ds-scaling', file: 'src/tokens.css', editable: true } },
     },
   }
@@ -277,5 +277,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     ),
   })
   writeFileSync('tokens/tokens.json', JSON.stringify(tokens, null, 2) + '\n')
-  console.log('✓ tokens/tokens.json generado')
+  console.log('✓ tokens/tokens.json generated')
 }

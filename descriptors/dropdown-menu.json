@@ -26,20 +26,20 @@
   "fontFamily": "Inter",
   "items": [
     [
-      "Editar",
+      "Edit",
       "⌘ E"
     ],
     [
-      "Duplicar",
+      "Duplicate",
       "⌘ D"
     ],
     null,
     [
-      "Archivar",
+      "Archive",
       "⌘ N"
     ],
     [
-      "Eliminar",
+      "Delete",
       "⌘ ⌫"
     ]
   ],

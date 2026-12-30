@@ -21,16 +21,16 @@
   "fontFamily": "Inter",
   "items": [
     [
-      "Estado",
-      "Activo"
+      "Status",
+      "Active"
     ],
     [
-      "Nombre",
-      "Ana García"
+      "Name",
+      "Anna Smith"
     ],
     [
-      "Correo",
-      "ana@ejemplo.com"
+      "Email",
+      "anna@example.com"
     ]
   ],
   "sizes": {

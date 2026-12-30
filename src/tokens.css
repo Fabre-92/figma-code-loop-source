@@ -1,26 +1,26 @@
 /*
- * tokens.css — contrato de tokens del design system (Fase 0: semilla).
+  * tokens.css — the design system's token contract.
  *
- * Es el ÚNICO archivo que el sync Figma→código edita (siempre vía PR).
- * Declaramos variables propias `--ds-*` y las conectamos a las variables
- * internas de Radix Themes. Se importa DESPUÉS de '@radix-ui/themes/styles.css'.
+  * This is the ONLY file the Figma→code sync edits (always through a PR).
+  * We declare our own `--ds-*` variables and connect them to Radix Themes'
+  * internal variables. It is imported AFTER '@radix-ui/themes/styles.css'.
  *
- * Por qué un puente y no sobrescribir --radius-1..6 directamente:
- * en Radix esas variables son calc(Npx * --scaling * --radius-factor), es
- * decir, se DERIVAN de unos pocos parámetros. Editar el parámetro mantiene
- * coherente toda la escala y deja un diff de una línea.
+  * Why a bridge instead of overriding --radius-1..6 directly:
+  * in Radix those variables are calc(Npx * --scaling * --radius-factor), that
+  * is, they are DERIVED from a few parameters. Editing the parameter keeps the
+  * whole scale consistent and leaves a one-line diff.
  */
 
 .radix-themes {
-  /* Radius: multiplicador global de la escala --radius-1..6 (0 = recto). */
+  /* Radius: global multiplier of the --radius-1..6 scale (0 = square). */
   --ds-radius-factor: 1;
 
-  /* Scaling: multiplicador global de espacio y tipografía (1 = 100%). */
+  /* Scaling: global multiplier for space and typography (1 = 100%). */
   --ds-scaling: 1;
 }
 
-/* Conexión con Radix. Mayor especificidad que `[data-radius='…']` de Radix
-   para que nuestro valor gane sin importar el orden de carga. */
+/* Connection to Radix. Higher specificity than Radix's `[data-radius='…']`
+   so our value wins regardless of load order. */
 .radix-themes[data-radius] {
   --radius-factor: var(--ds-radius-factor);
 }

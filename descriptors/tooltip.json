@@ -13,7 +13,7 @@
   },
   "fontFamily": "Inter",
   "content": {
-    "text": "Texto de ayuda"
+    "text": "Helpful text"
   },
   "paddingX": "Space:3",
   "paddingY": "Space:2",

@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Theme } from '@radix-ui/themes'
-// Orden importa: primero Radix, después nuestros tokens (que lo sobrescriben).
+// Order matters: Radix first, then our tokens (which override it).
 import '@radix-ui/themes/styles.css'
 import './tokens.css'
 import App from './App.tsx'

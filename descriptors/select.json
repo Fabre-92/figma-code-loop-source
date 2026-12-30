@@ -36,14 +36,14 @@
   },
   "width": 240,
   "text": {
-    "characters": "Elige una opción",
+    "characters": "Choose an option",
     "property": "Placeholder",
     "fontFamily": "Inter",
     "fontStyle": "Regular",
     "byState": {
       "filled": {
         "property": "Value",
-        "characters": "Opción elegida"
+        "characters": "Selected option"
       }
     }
   },

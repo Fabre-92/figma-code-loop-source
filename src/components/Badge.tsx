@@ -4,7 +4,7 @@ import { familyOf, type Role } from '../roles'
 
 type RadixBadgeProps = ComponentProps<typeof RadixBadge>
 
-/** API pública acotada del Badge (ver nota en Button.tsx). */
+/** The Badge's narrowed public API (see the note in Button.tsx). */
 export type BadgeProps = {
   variant?: Extract<RadixBadgeProps['variant'], 'solid' | 'soft' | 'surface' | 'outline'>
   size?: Extract<RadixBadgeProps['size'], '1' | '2' | '3'>

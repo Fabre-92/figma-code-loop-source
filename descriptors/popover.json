@@ -12,7 +12,7 @@
   },
   "fontFamily": "Inter",
   "content": {
-    "text": "Contenido del popover. Aquí va la información adicional."
+    "text": "Popover content. Additional information goes here."
   },
   "sizes": {
     "1": {

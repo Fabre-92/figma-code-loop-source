@@ -5,11 +5,11 @@ import { familyOf, type Role } from '../roles'
 type RadixButtonProps = ComponentProps<typeof RadixButton>
 
 /**
- * API pública acotada del Button.
- * Estas cuatro props (+ children) son el "contrato" que el generador de
- * Figma convertirá en variant properties. `color` es un ROL (primary, danger…),
- * no una familia de Radix: ver src/roles.ts. Todo lo demás de Radix queda fuera
- * a propósito: el código es dueño de la estructura.
+ * The Button's narrowed public API.
+ * These four props (+ children) are the "contract" the Figma generator
+ * turns into variant properties. `color` is a ROLE (primary, danger…),
+ * not a Radix family: see src/roles.ts. Everything else in Radix is left out
+ * on purpose: the code owns the structure.
  */
 export type ButtonProps = {
   variant?: Extract<RadixButtonProps['variant'], 'solid' | 'soft' | 'surface' | 'outline' | 'ghost'>

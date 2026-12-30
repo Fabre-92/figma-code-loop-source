@@ -12,10 +12,10 @@
   },
   "fontFamily": "Inter",
   "content": {
-    "title": "Editar perfil",
-    "description": "Cambia tus datos y guarda cuando termines.",
-    "cancel": "Cancelar",
-    "action": "Guardar"
+    "title": "Edit profile",
+    "description": "Update your details and save when you are done.",
+    "cancel": "Cancel",
+    "action": "Save"
   },
   "sizes": {
     "1": {

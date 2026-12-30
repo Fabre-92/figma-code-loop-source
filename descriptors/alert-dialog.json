@@ -12,10 +12,10 @@
   },
   "fontFamily": "Inter",
   "content": {
-    "title": "Eliminar proyecto",
-    "description": "Esta acción no se puede deshacer. ¿Quieres continuar?",
-    "cancel": "Cancelar",
-    "action": "Eliminar"
+    "title": "Delete project",
+    "description": "This action cannot be undone. Do you want to continue?",
+    "cancel": "Cancel",
+    "action": "Delete"
   },
   "sizes": {
     "1": {
