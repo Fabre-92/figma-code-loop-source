@@ -1,0 +1,84 @@
+{
+  "name": "ContextMenu",
+  "kind": "menu",
+  "props": {
+    "variant": {
+      "values": [
+        "solid",
+        "soft"
+      ]
+    },
+    "size": {
+      "values": [
+        "1",
+        "2"
+      ]
+    },
+    "color": {
+      "values": "@roles",
+      "only": [
+        "neutral",
+        "primary"
+      ]
+    }
+  },
+  "width": 200,
+  "fontFamily": "Inter",
+  "items": [
+    [
+      "Editar",
+      "⌘ E"
+    ],
+    [
+      "Duplicar",
+      "⌘ D"
+    ],
+    null,
+    [
+      "Archivar",
+      "⌘ N"
+    ],
+    [
+      "Eliminar",
+      "⌘ ⌫"
+    ]
+  ],
+  "highlighted": 1,
+  "sizes": {
+    "1": {
+      "padding": "Space:2",
+      "paddingX": "Space:3",
+      "paddingY": "Space:1",
+      "radius": "Radius:3",
+      "itemRadius": "Radius:1",
+      "textStyle": "Text/1"
+    },
+    "2": {
+      "padding": "Space:3",
+      "paddingX": "Space:4",
+      "paddingY": "Space:2",
+      "radius": "Radius:4",
+      "itemRadius": "Radius:2",
+      "textStyle": "Text/2"
+    }
+  },
+  "variants": {
+    "solid": {
+      "fill": "Roles:{color}/9",
+      "text": "Roles:{color}/contrast",
+      "shortcut": "Roles:{color}/contrast"
+    },
+    "soft": {
+      "fill": "Roles:{color}/a4",
+      "text": "Roles:neutral/12",
+      "shortcut": "Roles:neutral/a10"
+    }
+  },
+  "colors": {
+    "panel": "Roles:neutral/1",
+    "border": "Roles:neutral/a6",
+    "separator": "Roles:neutral/a6",
+    "text": "Roles:neutral/12",
+    "shortcut": "Roles:neutral/a10"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "Tabs",
+  "kind": "tabs",
+  "props": {
+    "size": {
+      "values": [
+        "1",
+        "2"
+      ]
+    },
+    "items": {
+      "values": [
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    "color": {
+      "values": "@roles",
+      "only": [
+        "neutral",
+        "primary"
+      ]
+    }
+  },
+  "fontFamily": "Inter",
+  "sizes": {
+    "1": {
+      "height": "Space:8",
+      "paddingX": "Space:4",
+      "textStyle": "Text/1"
+    },
+    "2": {
+      "height": "Space:9",
+      "paddingX": "Space:5",
+      "textStyle": "Text/2"
+    }
+  },
+  "colors": {
+    "line": "Roles:neutral/a6",
+    "indicator": "Roles:{color}/9",
+    "text": "Roles:neutral/11",
+    "selectedText": "Roles:neutral/12"
+  }
+}
