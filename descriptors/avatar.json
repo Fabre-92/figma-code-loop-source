@@ -1,0 +1,54 @@
+{
+  "name": "Avatar",
+  "kind": "avatar",
+  "props": {
+    "variant": {
+      "values": [
+        "solid",
+        "soft"
+      ]
+    },
+    "size": {
+      "values": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "color": {
+      "values": "@roles",
+      "only": [
+        "neutral",
+        "primary"
+      ]
+    }
+  },
+  "text": {
+    "characters": "AB",
+    "fontFamily": "Inter"
+  },
+  "sizes": {
+    "1": {
+      "px": 24,
+      "textStyle": "Text/1/Medium"
+    },
+    "2": {
+      "px": 32,
+      "textStyle": "Text/2/Medium"
+    },
+    "3": {
+      "px": 40,
+      "textStyle": "Text/3/Medium"
+    }
+  },
+  "variants": {
+    "solid": {
+      "fill": "Roles:{color}/9",
+      "text": "Roles:{color}/contrast"
+    },
+    "soft": {
+      "fill": "Roles:{color}/a3",
+      "text": "Roles:{color}/a11"
+    }
+  }
+}

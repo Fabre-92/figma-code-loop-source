@@ -1,0 +1,19 @@
+{
+  "name": "Spinner",
+  "kind": "spinner",
+  "props": {
+    "size": {
+      "values": [
+        "1",
+        "2",
+        "3"
+      ]
+    }
+  },
+  "sizes": {
+    "1": 12,
+    "2": 16,
+    "3": 20
+  },
+  "color": "Roles:neutral/11"
+}
