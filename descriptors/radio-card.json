@@ -1,0 +1,62 @@
+{
+  "name": "RadioCard",
+  "kind": "card",
+  "control": "radio",
+  "props": {
+    "size": {
+      "values": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "checked": {
+      "values": [
+        "unchecked",
+        "checked"
+      ]
+    },
+    "state": {
+      "values": [
+        "default",
+        "focus",
+        "disabled"
+      ]
+    },
+    "color": {
+      "values": "@roles",
+      "only": [
+        "neutral",
+        "primary"
+      ]
+    }
+  },
+  "width": 280,
+  "fontFamily": "Inter",
+  "sizes": {
+    "1": {
+      "padding": "Space:5",
+      "gap": "Space:3",
+      "radius": "Radius:3",
+      "boxRadius": "Radius:1",
+      "box": 14,
+      "textStyle": "Text/1"
+    },
+    "2": {
+      "padding": "Space:6",
+      "gap": "Space:4",
+      "radius": "Radius:4",
+      "boxRadius": "Radius:1",
+      "box": 16,
+      "textStyle": "Text/2"
+    },
+    "3": {
+      "padding": "Space:7",
+      "gap": "Space:5",
+      "radius": "Radius:5",
+      "boxRadius": "Radius:2",
+      "box": 20,
+      "textStyle": "Text/3"
+    }
+  }
+}
