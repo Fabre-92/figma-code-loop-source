@@ -1,0 +1,42 @@
+{
+  "name": "Blockquote",
+  "kind": "blockquote",
+  "props": {
+    "size": {
+      "values": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "color": {
+      "values": "@roles",
+      "only": [
+        "neutral",
+        "primary"
+      ]
+    }
+  },
+  "width": 320,
+  "barWidth": 3,
+  "text": {
+    "characters": "El diseño no es solo cómo se ve, sino cómo funciona.",
+    "fontFamily": "Inter"
+  },
+  "sizes": {
+    "1": {
+      "padding": "Space:3",
+      "textStyle": "Text/2/Regular"
+    },
+    "2": {
+      "padding": "Space:4",
+      "textStyle": "Text/3/Regular"
+    },
+    "3": {
+      "padding": "Space:5",
+      "textStyle": "Text/4/Regular"
+    }
+  },
+  "bar": "Roles:{color}/a6",
+  "color": "Roles:neutral/12"
+}

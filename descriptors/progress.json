@@ -1,0 +1,50 @@
+{
+  "name": "Progress",
+  "kind": "progress",
+  "props": {
+    "variant": {
+      "values": [
+        "surface",
+        "soft"
+      ]
+    },
+    "size": {
+      "values": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "value": {
+      "values": [
+        "0",
+        "25",
+        "50",
+        "75",
+        "100"
+      ]
+    },
+    "color": {
+      "values": "@roles",
+      "only": [
+        "neutral",
+        "primary"
+      ]
+    }
+  },
+  "width": 240,
+  "heights": {
+    "1": 4,
+    "2": 6,
+    "3": 8
+  },
+  "track": "Roles:neutral/a3",
+  "variants": {
+    "surface": {
+      "range": "Roles:{color}/9"
+    },
+    "soft": {
+      "range": "Roles:{color}/a7"
+    }
+  }
+}
