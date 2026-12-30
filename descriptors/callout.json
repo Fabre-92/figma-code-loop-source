@@ -1,0 +1,77 @@
+{
+  "name": "Callout",
+  "icon": "info",
+  "width": 320,
+  "multiline": true,
+  "props": {
+    "variant": {
+      "values": [
+        "soft",
+        "surface",
+        "outline"
+      ],
+      "default": "soft"
+    },
+    "size": {
+      "values": [
+        "1",
+        "2",
+        "3"
+      ],
+      "default": "2"
+    },
+    "color": {
+      "values": "@roles",
+      "default": "primary",
+      "only": [
+        "neutral",
+        "primary"
+      ]
+    }
+  },
+  "text": {
+    "characters": "Un aviso importante para quien usa la aplicación.",
+    "property": "Text",
+    "fontFamily": "Inter",
+    "fontStyle": "Regular"
+  },
+  "strokeWeight": 1,
+  "sizes": {
+    "1": {
+      "paddingX": "Space:5",
+      "paddingY": "Space:5",
+      "gap": "Space:4",
+      "radius": "Radius:3",
+      "textStyle": "Text/2/Regular"
+    },
+    "2": {
+      "paddingX": "Space:6",
+      "paddingY": "Space:6",
+      "gap": "Space:5",
+      "radius": "Radius:4",
+      "textStyle": "Text/2/Regular"
+    },
+    "3": {
+      "paddingX": "Space:7",
+      "paddingY": "Space:7",
+      "gap": "Space:5",
+      "radius": "Radius:5",
+      "textStyle": "Text/3/Regular"
+    }
+  },
+  "variants": {
+    "soft": {
+      "fill": "Roles:{color}/a3",
+      "text": "Roles:{color}/a11"
+    },
+    "surface": {
+      "fill": "Roles:{color}/a2",
+      "stroke": "Roles:{color}/a6",
+      "text": "Roles:{color}/a11"
+    },
+    "outline": {
+      "stroke": "Roles:{color}/a7",
+      "text": "Roles:{color}/a11"
+    }
+  }
+}

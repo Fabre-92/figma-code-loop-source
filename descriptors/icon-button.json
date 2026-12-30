@@ -1,0 +1,98 @@
+{
+  "name": "IconButton",
+  "iconOnly": true,
+  "icon": "plus",
+  "props": {
+    "variant": {
+      "values": [
+        "solid",
+        "soft"
+      ],
+      "default": "solid"
+    },
+    "size": {
+      "values": [
+        "1",
+        "2",
+        "3"
+      ],
+      "default": "2"
+    },
+    "color": {
+      "values": "@roles",
+      "default": "primary",
+      "only": [
+        "neutral",
+        "primary"
+      ]
+    },
+    "state": {
+      "values": [
+        "default",
+        "hover",
+        "pressed",
+        "disabled",
+        "focus"
+      ],
+      "default": "default"
+    }
+  },
+  "sizes": {
+    "1": {
+      "height": "Space:7",
+      "radius": "Radius:1"
+    },
+    "2": {
+      "height": "Space:8",
+      "radius": "Radius:2"
+    },
+    "3": {
+      "height": "Space:9",
+      "radius": "Radius:3"
+    }
+  },
+  "variants": {
+    "solid": {
+      "fill": "Roles:{color}/9",
+      "text": "Roles:{color}/contrast",
+      "states": {
+        "hover": {
+          "fill": "Roles:{color}/10"
+        },
+        "pressed": {
+          "fill": "Roles:{color}/11"
+        },
+        "disabled": {
+          "fill": "Roles:neutral/a3",
+          "text": "Roles:neutral/a8"
+        },
+        "focus": {
+          "stroke": "Roles:primary/8",
+          "strokeWeight": 2,
+          "strokeAlign": "OUTSIDE"
+        }
+      }
+    },
+    "soft": {
+      "fill": "Roles:{color}/a3",
+      "text": "Roles:{color}/a11",
+      "states": {
+        "hover": {
+          "fill": "Roles:{color}/a4"
+        },
+        "pressed": {
+          "fill": "Roles:{color}/a5"
+        },
+        "disabled": {
+          "fill": "Roles:neutral/a3",
+          "text": "Roles:neutral/a8"
+        },
+        "focus": {
+          "stroke": "Roles:{color}/8",
+          "strokeWeight": 2,
+          "strokeAlign": "INSIDE"
+        }
+      }
+    }
+  }
+}
