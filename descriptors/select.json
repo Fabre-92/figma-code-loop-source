@@ -1,0 +1,114 @@
+{
+  "name": "Select",
+  "props": {
+    "variant": {
+      "values": [
+        "surface",
+        "soft"
+      ],
+      "default": "surface"
+    },
+    "size": {
+      "values": [
+        "1",
+        "2",
+        "3"
+      ],
+      "default": "2"
+    },
+    "color": {
+      "values": "@roles",
+      "default": "neutral",
+      "only": [
+        "neutral",
+        "primary"
+      ]
+    },
+    "state": {
+      "values": [
+        "default",
+        "filled",
+        "focus",
+        "disabled"
+      ],
+      "default": "default"
+    }
+  },
+  "width": 240,
+  "text": {
+    "characters": "Elige una opción",
+    "property": "Placeholder",
+    "fontFamily": "Inter",
+    "fontStyle": "Regular",
+    "byState": {
+      "filled": {
+        "property": "Value",
+        "characters": "Opción elegida"
+      }
+    }
+  },
+  "strokeWeight": 1,
+  "sizes": {
+    "1": {
+      "height": "Space:7",
+      "paddingX": "Space:2",
+      "gap": "Space:2",
+      "radius": "Radius:1",
+      "textStyle": "Text/1/Regular"
+    },
+    "2": {
+      "height": "Space:8",
+      "paddingX": "Space:3",
+      "gap": "Space:2",
+      "radius": "Radius:2",
+      "textStyle": "Text/2/Regular"
+    },
+    "3": {
+      "height": "Space:9",
+      "paddingX": "Space:4",
+      "gap": "Space:2",
+      "radius": "Radius:3",
+      "textStyle": "Text/3/Regular"
+    }
+  },
+  "variants": {
+    "surface": {
+      "fill": "Roles:{color}/surface",
+      "stroke": "Roles:{color}/a7",
+      "text": "Roles:{color}/a10",
+      "states": {
+        "filled": {
+          "text": "Roles:{color}/12"
+        },
+        "focus": {
+          "stroke": "Roles:{color}/8",
+          "strokeWeight": 2
+        },
+        "disabled": {
+          "fill": "Roles:neutral/a2",
+          "stroke": "Roles:neutral/a6",
+          "text": "Roles:neutral/a8"
+        }
+      }
+    },
+    "soft": {
+      "fill": "Roles:{color}/a3",
+      "text": "Roles:{color}/a10",
+      "states": {
+        "filled": {
+          "text": "Roles:{color}/12"
+        },
+        "focus": {
+          "stroke": "Roles:{color}/8",
+          "strokeWeight": 2
+        },
+        "disabled": {
+          "fill": "Roles:neutral/a2",
+          "stroke": "Roles:neutral/a6",
+          "text": "Roles:neutral/a8"
+        }
+      }
+    }
+  },
+  "icon": "chevron-down"
+}
