@@ -1,0 +1,117 @@
+{
+  "name": "TextArea",
+  "props": {
+    "variant": {
+      "values": [
+        "surface",
+        "soft"
+      ],
+      "default": "surface"
+    },
+    "size": {
+      "values": [
+        "1",
+        "2",
+        "3"
+      ],
+      "default": "2"
+    },
+    "color": {
+      "values": "@roles",
+      "default": "neutral",
+      "only": [
+        "neutral",
+        "primary"
+      ]
+    },
+    "state": {
+      "values": [
+        "default",
+        "filled",
+        "focus",
+        "disabled"
+      ],
+      "default": "default"
+    }
+  },
+  "width": 240,
+  "text": {
+    "characters": "Escribe algo…",
+    "property": "Placeholder",
+    "fontFamily": "Inter",
+    "fontStyle": "Regular",
+    "byState": {
+      "filled": {
+        "property": "Value",
+        "characters": "Texto escrito en varias líneas, que salta solo al llegar al borde."
+      }
+    }
+  },
+  "strokeWeight": 1,
+  "sizes": {
+    "1": {
+      "paddingX": "Space:2",
+      "gap": "Space:2",
+      "radius": "Radius:1",
+      "textStyle": "Text/1/Regular",
+      "heightPx": 48,
+      "paddingY": "Space:1"
+    },
+    "2": {
+      "paddingX": "Space:3",
+      "gap": "Space:2",
+      "radius": "Radius:2",
+      "textStyle": "Text/2/Regular",
+      "heightPx": 64,
+      "paddingY": "Space:2"
+    },
+    "3": {
+      "paddingX": "Space:4",
+      "gap": "Space:2",
+      "radius": "Radius:3",
+      "textStyle": "Text/3/Regular",
+      "heightPx": 80,
+      "paddingY": "Space:3"
+    }
+  },
+  "variants": {
+    "surface": {
+      "fill": "Roles:{color}/surface",
+      "stroke": "Roles:{color}/a7",
+      "text": "Roles:{color}/a10",
+      "states": {
+        "filled": {
+          "text": "Roles:{color}/12"
+        },
+        "focus": {
+          "stroke": "Roles:{color}/8",
+          "strokeWeight": 2
+        },
+        "disabled": {
+          "fill": "Roles:neutral/a2",
+          "stroke": "Roles:neutral/a6",
+          "text": "Roles:neutral/a8"
+        }
+      }
+    },
+    "soft": {
+      "fill": "Roles:{color}/a3",
+      "text": "Roles:{color}/a10",
+      "states": {
+        "filled": {
+          "text": "Roles:{color}/12"
+        },
+        "focus": {
+          "stroke": "Roles:{color}/8",
+          "strokeWeight": 2
+        },
+        "disabled": {
+          "fill": "Roles:neutral/a2",
+          "stroke": "Roles:neutral/a6",
+          "text": "Roles:neutral/a8"
+        }
+      }
+    }
+  },
+  "multiline": true
+}
