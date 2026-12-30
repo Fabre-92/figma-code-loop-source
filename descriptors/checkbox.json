@@ -1,0 +1,84 @@
+{
+  "name": "Checkbox",
+  "kind": "check",
+  "props": {
+    "variant": {
+      "values": [
+        "surface",
+        "soft"
+      ]
+    },
+    "size": {
+      "values": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "checked": {
+      "values": [
+        "unchecked",
+        "checked",
+        "indeterminate"
+      ]
+    },
+    "state": {
+      "values": [
+        "default",
+        "focus",
+        "disabled"
+      ]
+    },
+    "color": {
+      "values": "@roles",
+      "only": [
+        "neutral",
+        "primary"
+      ]
+    }
+  },
+  "sizes": {
+    "1": {
+      "px": 14,
+      "radius": "Radius:1"
+    },
+    "2": {
+      "px": 16,
+      "radius": "Radius:1"
+    },
+    "3": {
+      "px": 20,
+      "radius": "Radius:2"
+    }
+  },
+  "variants": {
+    "surface": {
+      "unchecked": {
+        "fill": "Roles:{color}/surface",
+        "stroke": "Roles:{color}/a7"
+      },
+      "checked": {
+        "fill": "Roles:{color}/9",
+        "mark": "Roles:{color}/contrast"
+      }
+    },
+    "soft": {
+      "unchecked": {
+        "fill": "Roles:{color}/a4"
+      },
+      "checked": {
+        "fill": "Roles:{color}/a5",
+        "mark": "Roles:{color}/a11"
+      }
+    }
+  },
+  "focus": {
+    "stroke": "Roles:{color}/8",
+    "strokeWeight": 2
+  },
+  "disabled": {
+    "fill": "Roles:neutral/a3",
+    "stroke": "Roles:neutral/a6",
+    "mark": "Roles:neutral/a8"
+  }
+}
