@@ -1,0 +1,68 @@
+{
+  "name": "Slider",
+  "kind": "slider",
+  "props": {
+    "variant": {
+      "values": [
+        "surface",
+        "soft"
+      ]
+    },
+    "size": {
+      "values": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "value": {
+      "values": [
+        "0",
+        "25",
+        "50",
+        "75",
+        "100"
+      ]
+    },
+    "state": {
+      "values": [
+        "default",
+        "disabled"
+      ]
+    },
+    "color": {
+      "values": "@roles",
+      "only": [
+        "neutral",
+        "primary"
+      ]
+    }
+  },
+  "width": 240,
+  "sizes": {
+    "1": {
+      "track": 6,
+      "thumb": 10
+    },
+    "2": {
+      "track": 8,
+      "thumb": 12
+    },
+    "3": {
+      "track": 10,
+      "thumb": 14
+    }
+  },
+  "track": "Roles:neutral/a3",
+  "variants": {
+    "surface": {
+      "range": "Roles:{color}/9"
+    },
+    "soft": {
+      "range": "Roles:{color}/a6"
+    }
+  },
+  "disabled": {
+    "range": "Roles:neutral/a6"
+  }
+}
