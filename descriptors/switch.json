@@ -1,0 +1,81 @@
+{
+  "name": "Switch",
+  "kind": "check",
+  "props": {
+    "variant": {
+      "values": [
+        "surface",
+        "soft"
+      ]
+    },
+    "size": {
+      "values": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "checked": {
+      "values": [
+        "off",
+        "on"
+      ]
+    },
+    "state": {
+      "values": [
+        "default",
+        "focus",
+        "disabled"
+      ]
+    },
+    "color": {
+      "values": "@roles",
+      "only": [
+        "neutral",
+        "primary"
+      ]
+    }
+  },
+  "sizes": {
+    "1": {
+      "px": 16,
+      "width": 28
+    },
+    "2": {
+      "px": 20,
+      "width": 35
+    },
+    "3": {
+      "px": 24,
+      "width": 42
+    }
+  },
+  "variants": {
+    "surface": {
+      "unchecked": {
+        "fill": "Roles:neutral/a4",
+        "stroke": "Roles:neutral/a6"
+      },
+      "checked": {
+        "fill": "Roles:{color}/9"
+      }
+    },
+    "soft": {
+      "unchecked": {
+        "fill": "Roles:neutral/a4"
+      },
+      "checked": {
+        "fill": "Roles:{color}/a6"
+      }
+    }
+  },
+  "focus": {
+    "stroke": "Roles:{color}/8",
+    "strokeWeight": 2
+  },
+  "disabled": {
+    "fill": "Roles:neutral/a3",
+    "stroke": "Roles:neutral/a6"
+  },
+  "shape": "switch"
+}
